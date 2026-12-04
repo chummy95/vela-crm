@@ -119,8 +119,8 @@ export async function buildInvoicePdf(invoice, profile = {}) {
     pdf.setTextColor(...TEXT);
     pdf.text(wrapped, M + 2, y);
     text(String(item.quantity), cQty, y, { align: 'right' });
-    text(money(item.unit_price, currency), cUnit, y, { align: 'right' });
-    text(money(item.quantity * item.unit_price, currency), right - 2, y, { align: 'right' });
+    text(money(item.unit_price, currency, { plain: true }), cUnit, y, { align: 'right' });
+    text(money(item.quantity * item.unit_price, currency, { plain: true }), right - 2, y, { align: 'right' });
     y += wrapped.length * 4.6 + 3;
     pdf.setDrawColor(...LINE);
     pdf.line(M, y - 2, right, y - 2);
@@ -131,16 +131,16 @@ export async function buildInvoicePdf(invoice, profile = {}) {
   y += 2;
   const tl = 128;
   text('Subtotal', tl, y, { color: MUTED });
-  text(money(subtotal, currency), right - 2, y, { align: 'right' });
+  text(money(subtotal, currency, { plain: true }), right - 2, y, { align: 'right' });
   y += 6;
   text(`${label} (${rate}%)`, tl, y, { color: MUTED });
-  text(money(vat, currency), right - 2, y, { align: 'right' });
+  text(money(vat, currency, { plain: true }), right - 2, y, { align: 'right' });
   y += 4;
   pdf.setDrawColor(...PRIMARY);
   pdf.line(tl, y, right, y);
   y += 7;
   text(paid ? 'Total paid' : 'Total due', tl, y, { bold: true, size: 11, color: PRIMARY });
-  text(money(total, currency), right - 2, y, { bold: true, size: 13, align: 'right', heading: true, color: PRIMARY });
+  text(money(total, currency, { plain: true }), right - 2, y, { bold: true, size: 13, align: 'right', heading: true, color: PRIMARY });
   if (paid) {
     pdf.setDrawColor(...OK);
     pdf.setLineWidth(0.6);

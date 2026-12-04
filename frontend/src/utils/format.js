@@ -7,7 +7,7 @@ export function parseAmount(value) {
 
 export function formatMoney(value, currency = 'GBP') {
   try {
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency, maximumFractionDigits: 0 }).format(parseAmount(value));
+    return new Intl.NumberFormat('en-GB', { style: 'currency', currency, currencyDisplay: currency === 'NGN' ? 'narrowSymbol' : 'symbol', maximumFractionDigits: 0 }).format(parseAmount(value));
   } catch {
     return `£${parseAmount(value).toLocaleString('en-GB')}`;
   }
