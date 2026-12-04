@@ -1,6 +1,9 @@
 // Invoice maths and helpers shared by the studio, the client portal and the PDF.
 
-export const CURRENCIES = ['GBP', 'SAR', 'AED', 'USD', 'EUR'];
+export const CURRENCIES = ['GBP', 'SAR', 'AED', 'NGN', 'USD', 'EUR'];
+
+// Currencies best shown with their local symbol on screen (₦ rather than "NGN").
+export const LOCAL_SYMBOL = new Set(['NGN']);
 
 export function toNumber(value) {
   const n = Number(String(value ?? '').replace(/[^0-9.-]/g, ''));
@@ -27,9 +30,11 @@ export function invoiceTotals(invoice) {
   return { items, subtotal, rate, vat, total: round2(subtotal + vat) };
 }
 
-export function money(value, currency = 'GBP') {
+// `plain` keeps the currency code (e.g. "NGN 1,000.00") for PDFs, whose fonts may lack ₦.
+export function money(value, currency = 'GBP', { plain = false } = {}) {
   try {
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(toNumber(value));
+    const display = !plain && LOCAL_SYMBOL.has(currency) ? 'narrowSymbol' : 'symbol';
+    return new Intl.NumberFormat('en-GB', { style: 'currency', currency, currencyDisplay: display, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(toNumber(value));
   } catch {
     return `${currency} ${toNumber(value).toFixed(2)}`;
   }
